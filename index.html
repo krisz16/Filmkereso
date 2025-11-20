@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FilmKeresõ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="imgs/cinema.png" type="image/x-icon">
+
+</head>
+<body>
+    <!-- Header és keresés -->
+    <header class="header">
+        <div class="header-container">
+            <h1 class="logo">🎬 FilmKereső 🎬</h1>
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Keress filmekre (cím, műfaj, kulcsszó...)">
+                <button id="searchBtn" class="search-btn">Keresés</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Navigáció -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="home">Összes Tartalom</button>
+            <button class="tab-btn" data-tab="favorites">🤍 Kedvencek (<span id="favoriteCount">0</span>)</button>
+            <button class="tab-btn" data-tab="trash">🗑️ Kuka (<span id="trashCount">0</span>)</button>
+        </nav>
+
+        <!-- Összes film tab -->
+        <section id="home" class="tab-content active">
+            <div id="movieGrid" class="movie-grid">
+                <!-- Filmek kartya-i ide kerülnek -->
+            </div>
+            <div id="noResults" class="no-results" style="display: none;">
+                <p>Nincs találat a keresésre</p>
+            </div>
+        </section>
+
+        <!-- Kedvencek tab -->
+        <section id="favorites" class="tab-content">
+            <div id="favoritesGrid" class="movie-grid">
+                <!-- Kedvencek ide kerülnek -->
+            </div>
+            <div id="noFavorites" class="no-results" style="display: none;">
+                <p>Még nincs hozzáadott kedvenc film</p>
+            </div>
+        </section>
+
+        <!-- Kuka tab -->
+        <section id="trash" class="tab-content">
+            <div class="trash-header">
+                <button id="emptyTrashBtn" class="empty-trash-btn">🗑️ Összes törlése</button>
+            </div>
+            <div id="trashGrid" class="movie-grid">
+                <!-- Törölt filmek ide kerülnek -->
+            </div>
+            <div id="noTrash" class="no-results" style="display: none;">
+                <p>A kuka üres</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal a film részleteihez -->
+    <div id="movieModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
